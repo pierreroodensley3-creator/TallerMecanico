@@ -11,7 +11,7 @@ public class App extends Application {
     public void start(Stage stage) throws Exception {
 
         FXMLLoader loader = new FXMLLoader(
-                App.class.getResource("/cl/duoc/tallermecanico/view/ordenes-view.fxml")
+                App.class.getResource("/cl/duoc/tallermecanico/view/menu-view.fxml")
         );
 
         Scene scene = new Scene(loader.load());

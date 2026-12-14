@@ -53,6 +53,8 @@
                 <TableColumn fx:id="colPrecio" text="Precio aplicado" prefWidth="150"/>
             </columns>
         </TableView>
+        <Button text="Volver al menú principal"
+                onAction="#volverMenu"/>
 
     </VBox>
 </AnchorPane>

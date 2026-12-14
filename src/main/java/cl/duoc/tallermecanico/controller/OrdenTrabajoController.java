@@ -5,9 +5,16 @@ import cl.duoc.tallermecanico.model.OrdenTrabajo;
 import cl.duoc.tallermecanico.repository.TallerRepository;
 
 import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import java.time.LocalDate;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import java.io.IOException;
 
 public class OrdenTrabajoController {
 
@@ -181,4 +188,24 @@ public class OrdenTrabajoController {
         alerta.setContentText(mensaje);
         alerta.showAndWait();
     }
-}
+
+    @FXML
+    public void volverMenu(ActionEvent actionEvent) {
+        try {
+            Parent root = FXMLLoader.load(
+                    getClass().getResource(
+                            "/cl/duoc/tallermecanico/view/menu-view.fxml"
+                    )
+            );
+
+            Stage stage = (Stage) ((Node) actionEvent.getSource())
+                    .getScene().getWindow();
+
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    }
