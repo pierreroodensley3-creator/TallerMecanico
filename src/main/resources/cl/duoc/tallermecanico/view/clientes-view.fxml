@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="cl.duoc.tallermecanico.controller.ClienteController"
+            prefHeight="550.0" prefWidth="750.0">
+
+    <VBox spacing="15.0" AnchorPane.topAnchor="20.0"
+          AnchorPane.leftAnchor="20.0"
+          AnchorPane.rightAnchor="20.0"
+          AnchorPane.bottomAnchor="20.0">
+
+        <Label text="GESTIÓN DE CLIENTES"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <GridPane hgap="10.0" vgap="10.0">
+
+            <Label text="Nombre:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNombre" promptText="Ingrese nombre"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Apellido:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtApellido" promptText="Ingrese apellido"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Teléfono:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtTelefono" promptText="Ingrese teléfono"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Correo:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCorreo" promptText="Ingrese correo"
+                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        </GridPane>
+
+        <HBox spacing="10.0">
+            <Button text="Guardar" onAction="#guardarCliente"/>
+            <Button text="Actualizar" onAction="#actualizarCliente"/>
+            <Button text="Eliminar" onAction="#eliminarCliente"/>
+            <Button text="Limpiar" onAction="#limpiarCampos"/>
+        </HBox>
+
+        <TableView fx:id="tablaClientes" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colNombre" text="Nombre" prefWidth="140"/>
+                <TableColumn fx:id="colApellido" text="Apellido" prefWidth="140"/>
+                <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="130"/>
+                <TableColumn fx:id="colCorreo" text="Correo" prefWidth="200"/>
+            </columns>
+        </TableView>
+
+    </VBox>
+</AnchorPane>

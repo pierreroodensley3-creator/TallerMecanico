@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="cl.duoc.tallermecanico.controller.DetalleOrdenController"
+            prefHeight="550.0" prefWidth="750.0">
+
+    <VBox spacing="15.0"
+          AnchorPane.topAnchor="20.0"
+          AnchorPane.leftAnchor="20.0"
+          AnchorPane.rightAnchor="20.0"
+          AnchorPane.bottomAnchor="20.0">
+
+        <Label text="GESTIÓN DE DETALLES DE ÓRDENES"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <GridPane hgap="10.0" vgap="10.0">
+
+            <Label text="ID Orden:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtIdOrden" promptText="ID de la orden"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="ID Servicio:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtIdServicio" promptText="ID del servicio"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Cantidad:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtCantidad" promptText="Cantidad"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Precio aplicado:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtPrecioAplicado" promptText="Precio aplicado"
+                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        </GridPane>
+
+        <HBox spacing="10.0">
+            <Button text="Guardar" onAction="#guardarDetalle"/>
+            <Button text="Actualizar" onAction="#actualizarDetalle"/>
+            <Button text="Eliminar" onAction="#eliminarDetalle"/>
+            <Button text="Limpiar" onAction="#limpiarCampos"/>
+        </HBox>
+
+        <TableView fx:id="tablaDetalles" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colIdOrden" text="ID Orden" prefWidth="100"/>
+                <TableColumn fx:id="colIdServicio" text="ID Servicio" prefWidth="110"/>
+                <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="100"/>
+                <TableColumn fx:id="colPrecio" text="Precio aplicado" prefWidth="150"/>
+            </columns>
+        </TableView>
+
+    </VBox>
+</AnchorPane>

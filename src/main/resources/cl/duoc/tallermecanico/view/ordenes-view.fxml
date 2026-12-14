@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="cl.duoc.tallermecanico.controller.OrdenTrabajoController"
+            prefHeight="600.0" prefWidth="850.0">
+
+    <VBox spacing="15.0"
+          AnchorPane.topAnchor="20.0"
+          AnchorPane.leftAnchor="20.0"
+          AnchorPane.rightAnchor="20.0"
+          AnchorPane.bottomAnchor="20.0">
+
+        <Label text="GESTIÓN DE ÓRDENES DE TRABAJO"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <GridPane hgap="10.0" vgap="10.0">
+
+            <Label text="ID Vehículo:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtIdVehiculo" promptText="ID del vehículo"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Fecha de ingreso:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="dpFechaIngreso"
+                        GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Fecha de entrega:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="dpFechaEntrega"
+                        GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Estado:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cmbEstado" promptText="Seleccione estado"
+                      GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Observaciones:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtObservaciones" promptText="Observaciones"
+                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        </GridPane>
+
+        <HBox spacing="10.0">
+            <Button text="Guardar" onAction="#guardarOrden"/>
+            <Button text="Actualizar" onAction="#actualizarOrden"/>
+            <Button text="Eliminar" onAction="#eliminarOrden"/>
+            <Button text="Limpiar" onAction="#limpiarCampos"/>
+        </HBox>
+
+        <TableView fx:id="tablaOrdenes" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="colVehiculo" text="ID Vehículo" prefWidth="90"/>
+                <TableColumn fx:id="colFechaIngreso" text="Fecha ingreso" prefWidth="120"/>
+                <TableColumn fx:id="colFechaEntrega" text="Fecha entrega" prefWidth="120"/>
+                <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+                <TableColumn fx:id="colObservaciones" text="Observaciones" prefWidth="250"/>
+            </columns>
+        </TableView>
+
+    </VBox>
+</AnchorPane>

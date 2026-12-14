@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="cl.duoc.tallermecanico.controller.VehiculoController"
+            prefHeight="550.0" prefWidth="750.0">
+
+    <VBox spacing="15.0"
+          AnchorPane.topAnchor="20.0"
+          AnchorPane.leftAnchor="20.0"
+          AnchorPane.rightAnchor="20.0"
+          AnchorPane.bottomAnchor="20.0">
+
+        <Label text="GESTIÓN DE VEHÍCULOS"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <GridPane hgap="10.0" vgap="10.0">
+
+            <Label text="Patente:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtPatente" promptText="Ingrese patente"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Marca:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtMarca" promptText="Ingrese marca"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Modelo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtModelo" promptText="Ingrese modelo"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Año:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtAnio" promptText="Ingrese año"
+                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="ID Cliente:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtIdCliente" promptText="Ingrese ID del cliente"
+                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        </GridPane>
+
+        <HBox spacing="10.0">
+            <Button text="Guardar" onAction="#guardarVehiculo"/>
+            <Button text="Actualizar" onAction="#actualizarVehiculo"/>
+            <Button text="Eliminar" onAction="#eliminarVehiculo"/>
+            <Button text="Limpiar" onAction="#limpiarCampos"/>
+        </HBox>
+
+        <TableView fx:id="tablaVehiculos" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colPatente" text="Patente" prefWidth="110"/>
+                <TableColumn fx:id="colMarca" text="Marca" prefWidth="120"/>
+                <TableColumn fx:id="colModelo" text="Modelo" prefWidth="120"/>
+                <TableColumn fx:id="colAnio" text="Año" prefWidth="80"/>
+                <TableColumn fx:id="colIdCliente" text="ID Cliente" prefWidth="100"/>
+            </columns>
+        </TableView>
+
+    </VBox>
+</AnchorPane>
